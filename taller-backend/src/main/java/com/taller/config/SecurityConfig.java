@@ -28,9 +28,11 @@ import com.taller.security.SqlInjectionFilter;
 
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
 
 @Configuration
 @RequiredArgsConstructor
@@ -40,6 +42,9 @@ public class SecurityConfig {
     private final JwtService jwtService;
     private final ObjectMapper mapper = new ObjectMapper();
 
+    @Value("${app.cors.allowed-origins:http://localhost:4200,https://*.netlify.app,https://*.onrender.com}")
+    private String corsOrigins;
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -48,10 +53,15 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:4200"));
+        List<String> origins = Arrays.stream(corsOrigins.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .toList();
+        config.setAllowedOriginPatterns(origins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept", "X-Request-Id"));
         config.setAllowCredentials(false);
+        config.setMaxAge(3600L);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;
@@ -67,7 +77,7 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/auth/**", "/api/public/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/vehiculos/**", "/api/ordenes/**")
                                 .hasAnyRole("ADMIN", "MECANICO")
                         .anyRequest().hasRole("ADMIN")
@@ -86,13 +96,16 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // ---------- Cadena 2: vistas Thymeleaf (login con formulario y sesion) ----------
+    // ---------- Cadena 2: vistas Thymeleaf y Swagger UI ----------
     @Bean
     @Order(2)
     public SecurityFilterChain webFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/css/**", "/js/**", "/error").permitAll()
+                        .requestMatchers(
+                                "/login", "/css/**", "/js/**", "/error",
+                                "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**"
+                        ).permitAll()
                         .requestMatchers("/usuarios/**", "/clientes/**", "/vehiculos/**", "/reportes/**", "/exportar/**", "/mecanicos/**").hasRole("ADMIN")
                         .requestMatchers("/ordenes/nuevo", "/ordenes/eliminar/**").hasRole("ADMIN")
                         .requestMatchers("/ordenes", "/ordenes/editar/**", "/ordenes/guardar").hasAnyRole("ADMIN", "MECANICO")

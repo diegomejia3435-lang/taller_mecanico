@@ -1,0 +1,70 @@
+services:
+  # ----------------------------------------------------------------------------
+  # 1. Base de Datos Transaccional MySQL 8.0
+  # ----------------------------------------------------------------------------
+  mysql:
+    image: mysql:8.0
+    container_name: taller-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "1234"
+      MYSQL_DATABASE: "taller_mecanico"
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p1234"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - taller-net
+
+  # ----------------------------------------------------------------------------
+  # 2. Servidor Backend API RESTful (Spring Boot 3 + Java 21)
+  # ----------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./taller-backend
+      dockerfile: Dockerfile
+    container_name: taller-backend
+    restart: always
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: "jdbc:mysql://mysql:3306/taller_mecanico?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true"
+      DB_USERNAME: "root"
+      DB_PASSWORD: "1234"
+      JWT_SECRET: "clave-produccion-taller-mecanico-2026-segura-utp-render-cloud"
+      APP_CORS_ALLOWED_ORIGINS: "http://localhost:4200,http://localhost:80,http://localhost,https://*.netlify.app,https://*.onrender.com"
+    ports:
+      - "8080:8080"
+    networks:
+      - taller-net
+
+  # ----------------------------------------------------------------------------
+  # 3. Cliente Frontend SPA (Angular 19/20 + Nginx)
+  # ----------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./taller-frontend
+      dockerfile: Dockerfile
+    container_name: taller-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+    networks:
+      - taller-net
+
+volumes:
+  mysql_data:
+
+networks:
+  taller-net:
+    driver: bridge
