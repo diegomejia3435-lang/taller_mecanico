@@ -48,8 +48,9 @@ El propósito de esta guía es documentar y evidenciar el cumplimiento del **Cri
                               │ 3. Persistencia Relacional
                               ▼
   ┌─────────────────────────────────────────────────────────┐
-  │         BASE DE DATOS RELACIONAL (MYSQL / POSTGRESQL)   │
-  │  - Tablas transaccionales: clientes, vehiculos, ordenes │
+  │       BASE DE DATOS H2 EN MEMORIA (DEMO EN RENDER)      │
+  │  - Carga automática vía DataInitializer (admin, carlos) │
+  │  - En Docker Compose / Local: MySQL 8.0 persistente     │
   └─────────────────────────────────────────────────────────┘
 ```
 

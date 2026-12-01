@@ -29,5 +29,5 @@ ENV PORT=8080
 ENV SPRING_PROFILES_ACTIVE=prod
 EXPOSE 8080
 
-# Parámetros de ejecución optimizados
-ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-Dserver.port=${PORT}", "-jar", "/app/app.jar"]
+# Parámetros de ejecución optimizados (Spring Boot lee server.port=${PORT:8080})
+ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app/app.jar"]

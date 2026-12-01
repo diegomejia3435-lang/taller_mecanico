@@ -36,6 +36,7 @@ services:
     environment:
       PORT: 8080
       SPRING_PROFILES_ACTIVE: prod
+      DB_DRIVER: "com.mysql.cj.jdbc.Driver"
       DB_URL: "jdbc:mysql://mysql:3306/taller_mecanico?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true"
       DB_USERNAME: "root"
       DB_PASSWORD: "1234"

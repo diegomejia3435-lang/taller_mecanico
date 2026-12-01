@@ -22,9 +22,9 @@ public class OpenApiDocsController {
         info.put("version", "1.0.0");
         openApi.put("info", info);
 
-        // Servers
+        // Servers (URL relativa para funcionar tanto en localhost como en Render HTTPS)
         openApi.put("servers", List.of(
-                Map.of("url", "http://localhost:8080", "description", "Servidor Local de Desarrollo")
+                Map.of("url", "/", "description", "Servidor Actual (Local o Cloud HTTPS)")
         ));
 
         // Tags
