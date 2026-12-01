@@ -26,7 +26,7 @@ El propósito de esta guía es documentar y evidenciar el cumplimiento del **Cri
           ▼
   ┌─────────────────────────────────────────────────────────┐
   │                 NETLIFY (HOSTING ESTÁTICO)              │
-  │  - URL: https://taller-mecanico-frontend.netlify.app    │
+  │  - URL: https://taller-mecanico-d5wi.netlify.app    │
   │  - CDN Global de baja latencia                          │
   │  - Reglas de reescritura SPA (_redirects / netlify.toml)│
   │  - Entorno: environment.production.ts                   │
@@ -37,7 +37,7 @@ El propósito de esta guía es documentar y evidenciar el cumplimiento del **Cri
                               ▼
   ┌─────────────────────────────────────────────────────────┐
   │              RENDER (PAAS / WEB SERVICE DOCKER)         │
-  │  - URL: https://taller-mecanico-api.onrender.com        │
+  │  - URL: https://taller-mecanico-evn5.onrender.com        │
   │  - Runtime: Docker Multi-Stage (Maven build + JRE 21)   │
   │  - Detección de puerto dinámico: server.port=${PORT}    │
   │  - CORS Dinámico: APP_CORS_ALLOWED_ORIGINS              │
@@ -106,9 +106,9 @@ Siguiendo la metodología evidencial de las diapositivas oficiales de la UTP:
      * `APP_CORS_ALLOWED_ORIGINS`: `https://tu-sitio.netlify.app,http://localhost:4200`
    * Hacer clic en **Deploy Web Service**.
 4. **Verificación en Render:**
-   Una vez concluido el despliegue, copiar la URL HTTPS pública (ej. `https://taller-mecanico-api.onrender.com`) y verificar:
-   * `https://taller-mecanico-api.onrender.com/api/public/ping` ➔ Retorna `200 OK`.
-   * `https://taller-mecanico-api.onrender.com/swagger-ui.html` ➔ Muestra la interfaz Swagger interactiva.
+   Una vez concluido el despliegue, copiar la URL HTTPS pública (ej. `https://taller-mecanico-evn5.onrender.com`) y verificar:
+   * `https://taller-mecanico-evn5.onrender.com/api/public/ping` ➔ Retorna `200 OK`.
+   * `https://taller-mecanico-evn5.onrender.com/swagger-ui.html` ➔ Muestra la interfaz Swagger interactiva.
 
 ---
 
@@ -119,7 +119,7 @@ Siguiendo la metodología evidencial de las diapositivas oficiales de la UTP:
    ```typescript
    export const environment = {
      production: true,
-     apiUrl: 'https://taller-mecanico-api.onrender.com'
+     apiUrl: 'https://taller-mecanico-evn5.onrender.com'
    };
    ```
    En `angular.json`, la sección `fileReplacements` sustituye automáticamente `environment.ts` durante `npm run build`.

@@ -5,9 +5,26 @@
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Netlify](https://img.shields.io/badge/Netlify-Frontend_SPA-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)
+![Render](https://img.shields.io/badge/Render-Backend_API-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 ![JWT](https://img.shields.io/badge/JWT-Stateless-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
 ![UTP](https://img.shields.io/badge/UTP-Desarrollo_Web_Integrado-C8102E?style=for-the-badge)
+
+---
+
+## 🌐 Despliegue en Vivo (URLs Públicas HTTPS)
+
+La aplicación se encuentra publicada y operativa en la nube mediante una arquitectura desacoplada (**Netlify + Render Docker**):
+
+| Componente | Plataforma | URL Pública HTTPS | Estado |
+| :--- | :--- | :--- | :---: |
+| **Frontend (Angular SPA)** | Netlify (CDN) | [https://taller-mecanico-d5wi.netlify.app](https://taller-mecanico-d5wi.netlify.app) | Activo |
+| **Backend (API REST)** | Render (Docker) | [https://taller-mecanico-evn5.onrender.com](https://taller-mecanico-evn5.onrender.com) | Activo |
+| **Health Check (Ping)** | Render | [https://taller-mecanico-evn5.onrender.com/api/public/ping](https://taller-mecanico-evn5.onrender.com/api/public/ping) | `200 OK` |
+| **Swagger UI (OpenAPI 3)** | Render | [https://taller-mecanico-evn5.onrender.com/swagger-ui.html](https://taller-mecanico-evn5.onrender.com/swagger-ui.html) | Activo |
+
+> **Nota sobre el entorno demo en la nube:** El backend desplegado en el plan gratuito de Render ejecuta el perfil `prod` con base de datos **H2 en memoria** (`DataInitializer` precarga usuarios y registros de prueba en cada arranque). Si el contenedor entra en reposo por inactividad (~15 min), la primera petición puede demorar unos segundos en reactivarlo (*cold start*). Para detalles completos del despliegue y diagnóstico de incidentes, consultar [`GUIA_DESPLIEGUE.md`](./GUIA_DESPLIEGUE.md).
 
 ---
 
@@ -51,9 +68,23 @@ El proyecto implementa un desacoplamiento físico y lógico total entre cliente,
 
 ---
 
-## 🚀 3. Requisitos del Sistema y Puesta en Marcha Local
+## 🚀 3. Ejecución Reproducible (Docker Compose) y Puesta en Marcha Local
 
-### Prerrequisitos
+### Opción A: Demo Reproducible en 1 Comando (Docker Compose)
+Permite levantar **MySQL 8.0 + Backend Spring Boot + Frontend Angular (Nginx)** sin instalar Java, Node ni MySQL en el equipo:
+
+```bash
+docker compose up --build
+```
+* **Frontend Angular (Nginx):** `http://localhost:4200`
+* **Backend API REST:** `http://localhost:8080/api/public/ping`
+* **Swagger UI:** `http://localhost:8080/swagger-ui.html`
+
+---
+
+### Opción B: Ejecución Manual en Entorno Local
+
+#### Prerrequisitos
 * **Java Development Kit (JDK):** Versión 21 (o 17+).
 * **Node.js:** Versión 18+ (recomendado 20 LTS o superior) y **npm**.
 * **Motor de Base de Datos:** Servidor **MySQL 8.0** activo en el puerto local `3306`.
@@ -162,7 +193,7 @@ cd taller-backend
 *Resultado esperado:* **`Tests run: 13, Failures: 0, Errors: 0, Skipped: 0` (BUILD SUCCESS)**.
 
 ### Colección Postman con Runner Automatizado
-En la raíz del proyecto se encuentra la carpeta [`/postman`](file:///C:/Users/frank/Desktop/ProyectoFinal%20-%20Desarrollo%20Web/ProyectoFinal/taller_modificado/postman):
+En la raíz del proyecto se encuentra la carpeta [`/postman`](./postman):
 1. Importar en Postman:
    - `TallerMecanico_API.postman_collection.json`
    - `TallerMecanico_Local.postman_environment.json`
@@ -180,6 +211,7 @@ En la raíz del proyecto se encuentra la carpeta [`/postman`](file:///C:/Users/f
 * **Interceptores HTTP Funcionales:** Uso de `HttpInterceptorFn` (`authInterceptor` y `errorInterceptor`) registrados en `app.config.ts`, permitiendo la inyección automática de cabeceras y la captura centralizada de errores HTTP sin duplicar lógica en cada servicio.
 * **Formato de Errores RFC 9457 (`ProblemDetail`):** El `GlobalExceptionHandler` de Spring Boot formatea las excepciones de negocio y de validación en JSON semánticos estándar con código de estado, timestamp, mensaje amigable y ruta afectada, impidiendo la exposición de *stack traces*.
 * **Prevención de Doble Clic (Idempotencia):** Todos los formularios reactivos cuentan con un signal de estado `enviando` que deshabilita inmediatamente el botón de envío y cambia su texto durante el vuelo de la petición asíncrona, impidiendo inserciones duplicadas concurrentes.
+* **Despliegue Cloud Desacoplado (Netlify + Render Docker) y Reproducibilidad:** El frontend estático compilado se publica en CDN global con reescritura SPA (`public/_redirects` y `netlify.toml` para evitar 404 en recargas), mientras que el backend se empaqueta en un `Dockerfile` multi-etapa con JRE 21 y usuario no-root (`spring:spring`), puerto dinámico `${PORT}` y CORS configurable por variables de entorno (`APP_CORS_ALLOWED_ORIGINS`). Para la demo cloud se emplea H2 en memoria (parametrizable a MySQL/PostgreSQL vía `DB_URL` y `DB_DRIVER` sin cambiar código), y se incluye `docker-compose.yml` para despliegue local reproducible con MySQL 8.
 
 ---
 
