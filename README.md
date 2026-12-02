@@ -99,11 +99,11 @@ docker compose up --build
    net start MySQL80
    ```
 2. La base de datos `taller_mecanico` se crea automáticamente gracias al parámetro `createDatabaseIfNotExist=true` en la cadena de conexión.
-3. Si tu contraseña de root en MySQL difiere de `1234`, puedes definir la variable de entorno `DB_PASSWORD` o editar `taller-backend/src/main/resources/application.properties`:
+3. Si tu contraseña de root en MySQL difiere de `123456`, puedes definir la variable de entorno `DB_PASSWORD` (por ejemplo `$env:DB_PASSWORD="1234"`) o editar `taller-backend/src/main/resources/application.properties`:
    ```properties
    spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/taller_mecanico?createDatabaseIfNotExist=true}
    spring.datasource.username=${DB_USERNAME:root}
-   spring.datasource.password=${DB_PASSWORD:1234}
+   spring.datasource.password=${DB_PASSWORD:123456}
    ```
 
 ---
