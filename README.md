@@ -24,7 +24,7 @@ La aplicación se encuentra publicada y operativa en la nube mediante una arquit
 | **Health Check (Ping)** | Render | [https://taller-mecanico-evn5.onrender.com/api/public/ping](https://taller-mecanico-evn5.onrender.com/api/public/ping) | `200 OK` |
 | **Swagger UI (OpenAPI 3)** | Render | [https://taller-mecanico-evn5.onrender.com/swagger-ui.html](https://taller-mecanico-evn5.onrender.com/swagger-ui.html) | Activo |
 
-> **Nota sobre el entorno demo en la nube:** El backend desplegado en el plan gratuito de Render ejecuta el perfil `prod` con base de datos **H2 en memoria** (`DataInitializer` precarga usuarios y registros de prueba en cada arranque). Si el contenedor entra en reposo por inactividad (~15 min), la primera petición puede demorar unos segundos en reactivarlo (*cold start*). Para detalles completos del despliegue y diagnóstico de incidentes, consultar [`GUIA_DESPLIEGUE.md`](./GUIA_DESPLIEGUE.md).
+> **Nota sobre el entorno demo en la nube:** El backend desplegado en el plan gratuito de Render ejecuta el perfil `prod` con base de datos **H2 en memoria** (`DataInitializer` precarga usuarios y registros de prueba en cada arranque). Si el contenedor entra en reposo por inactividad (~15 min), la primera petición puede demorar unos segundos en reactivarlo (*cold start*). Para detalles completos del despliegue y diagnóstico de incidentes, consultar [`ENTREGABLES DEL CURSO/GUIA_DESPLIEGUE.md`](./ENTREGABLES%20DEL%20CURSO/GUIA_DESPLIEGUE.md).
 
 ---
 
@@ -222,6 +222,86 @@ En la raíz del proyecto se encuentra la carpeta [`/postman`](./postman):
 | **Diego Alonso Mejia Huisacayna** | [`diegomejia3435-lang`](https://github.com/diegomejia3435-lang) | Líder de Proyecto / Integración Full-Stack |
 | **Abrahan Emanuel Yucra Illanes** | [`yucraabrahan32-blip`](https://github.com/yucraabrahan32-blip) | Frontend Angular 19/20 & Seguridad JWT |
 | **Christian Jesus Chambi Quispe** | [`Chris-676`](https://github.com/Chris-676) | Backend Spring Boot 3 & Persistencia MySQL |
+
+---
+
+## 📂 9. Estructura del Repositorio (Árbol de Archivos)
+
+```text
+taller_mecanico/
+├── README.md                                                    # Documentación principal del proyecto
+├── docker-compose.yml                                           # Orquestación local reproducible (MySQL + Backend + Frontend)
+├── netlify.toml                                                 # Configuración de build y redirecciones SPA para Netlify
+│
+├── ENTREGABLES DEL CURSO/                                       # Documentación consolidada de avances y sustentación
+│   ├── WEB PC1.pptx                                             # Presentación Avance 1 (PC1)
+│   ├── Infome taller_mecanico.pdf                               # Informe inicial del proyecto (Avance 1)
+│   ├── Avance 2.pdf                                             # Entregable Avance 2 (API REST y Seguridad)
+│   ├── Informe taller_mecanico - APF3.docx                      # Informe formal Avance 3 (Angular + Integración)
+│   ├── GrupoX_ResumenEjecutivo_Rev3.pdf                         # Resumen Ejecutivo oficial (Revisión 3)
+│   ├── Sustentacion_APF3_Taller_Mecanico_UTP.pptx               # Presentación final institucional (UTP)
+│   ├── Guia_Evidencia_End_to_End_Sustentacion.docx              # Guion de evidencia End-to-End en 3 capas
+│   ├── GUIA_DESPLIEGUE.md                                       # Guía paso a paso de despliegue Cloud (Render + Netlify)
+│   ├── Guia_Defensa_Final_Rubrica_Semana18.docx                 # Guía de defensa técnica — Rúbrica Semana 18
+│   └── Checklist Proyecto Integrador - Desarrollo Web Integrado.pdf
+│
+├── postman/                                                     # Colección y entorno oficial para pruebas de la API REST
+│   ├── README.md                                                # Instrucciones de importación y Collection Runner
+│   ├── TallerMecanico_API.postman_collection.json               # 17 peticiones con pruebas automatizadas (JWT, CRUD, CORS)
+│   └── TallerMecanico_Local.postman_environment.json            # Variables de entorno (baseUrl, tokens e IDs)
+│
+├── taller-backend/                                              # API RESTful en Spring Boot 3 (Java 21)
+│   ├── Dockerfile                                               # Build multi-etapa (Maven + JRE 21 no-root) para Render/Docker
+│   ├── .dockerignore
+│   ├── pom.xml                                                  # Dependencias (Web, JPA, Security, JWT, MySQL, H2, PDF/Excel)
+│   ├── mvnw / mvnw.cmd                                          # Maven Wrapper
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/taller/
+│       │   │   ├── TallerApplication.java                       # Punto de entrada Spring Boot
+│       │   │   ├── config/                                      # SecurityConfig (JWT + CORS dinámico) y GlobalExceptionHandler
+│       │   │   ├── controller/
+│       │   │   │   ├── api/                                     # Controladores REST (Auth, Clientes, Vehículos, Órdenes, Usuarios, Ping, Swagger)
+│       │   │   │   └── ...                                      # Controladores web y exportación de reportes
+│       │   │   ├── dto/                                         # LoginRequest, AuthResponse y objetos de transferencia
+│       │   │   ├── entity/                                      # Cliente, Vehiculo, OrdenMantenimiento, Servicio, Usuario, Rol
+│       │   │   ├── exception/                                   # Excepciones de negocio (404 / 409)
+│       │   │   ├── reports/                                     # Exportadores PDF (OpenPDF) y Excel (Apache POI)
+│       │   │   ├── repository/                                  # Repositorios Spring Data JPA + consultas JPQL
+│       │   │   ├── security/                                    # JwtService, JwtAuthFilter, CustomUserDetailsService, SqlInjectionFilter
+│       │   │   └── service/                                     # Lógica de negocio transaccional + DataInitializer
+│       │   └── resources/
+│       │       ├── application.properties                       # Perfil local por defecto (MySQL + puerto dinámico ${PORT})
+│       │       ├── application-prod.properties                  # Perfil cloud Render (H2 en memoria + CORS/JWT por env vars)
+│       │       └── templates/                                   # Vistas Thymeleaf
+│       └── test/
+│           ├── java/com/taller/                                 # 13 pruebas unitarias, integración WebMvc y rollback transaccional
+│           └── resources/application.properties                 # Configuración H2 aislada para pruebas (mvnw test)
+│
+└── taller-frontend/                                             # Aplicación SPA en Angular 19/20 (Standalone + Signals)
+    ├── Dockerfile                                               # Build multi-etapa (Node 20 + Nginx Alpine)
+    ├── .dockerignore
+    ├── nginx.conf                                               # Servidor Nginx con fallback SPA y proxy /api
+    ├── netlify.toml                                             # Configuración local de Netlify
+    ├── angular.json                                             # fileReplacements para producción y configuración de build
+    ├── package.json
+    ├── public/
+    │   └── _redirects                                           # Regla /* /index.html 200 (evita 404 al recargar rutas SPA)
+    └── src/
+        ├── environments/
+        │   ├── environment.ts                                   # Entorno local (http://localhost:8080)
+        │   └── environment.production.ts                        # Entorno cloud (https://taller-mecanico-evn5.onrender.com)
+        └── app/
+            ├── app.config.ts                                    # Registro de Router y HttpClient con interceptores funcionales
+            ├── app.routes.ts                                    # Rutas con Lazy Loading (loadComponent), guards y 404
+            ├── components/                                      # Componentes reutilizables (layout, toasts)
+            ├── guards/                                          # auth.guard.ts, role.guard.ts
+            ├── interceptors/                                    # auth.interceptor.ts (Bearer), error.interceptor.ts (4xx/5xx)
+            ├── models/                                          # Interfaces TypeScript alineadas con la API REST
+            ├── pages/                                           # Vistas (login, dashboard, clientes, vehiculos, ordenes, mecanicos, usuarios, historial, reportes, exportar, no-encontrado)
+            ├── services/                                        # auth, cliente, vehiculo, orden, dashboard, notificacion
+            └── utils/                                           # Mapeador centralizado de errores HTTP (http-error.ts)
+```
 
 ---
 *Universidad Tecnológica del Perú (UTP) — Ciclo 2026*
