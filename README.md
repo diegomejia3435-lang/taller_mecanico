@@ -24,7 +24,7 @@ La aplicación se encuentra publicada y operativa en la nube mediante una arquit
 | **Health Check (Ping)** | Render | [https://taller-mecanico-evn5.onrender.com/api/public/ping](https://taller-mecanico-evn5.onrender.com/api/public/ping) | `200 OK` |
 | **Swagger UI (OpenAPI 3)** | Render | [https://taller-mecanico-evn5.onrender.com/swagger-ui.html](https://taller-mecanico-evn5.onrender.com/swagger-ui.html) | Activo |
 
-> **Nota sobre el entorno demo en la nube:** El backend desplegado en el plan gratuito de Render ejecuta el perfil `prod` con base de datos **H2 en memoria** (`DataInitializer` precarga usuarios y registros de prueba en cada arranque). Si el contenedor entra en reposo por inactividad (~15 min), la primera petición puede demorar unos segundos en reactivarlo (*cold start*). Para detalles completos del despliegue y diagnóstico de incidentes, consultar [`ENTREGABLES DEL CURSO/GUIA_DESPLIEGUE.md`](./ENTREGABLES%20DEL%20CURSO/GUIA_DESPLIEGUE.md).
+> **Nota sobre el entorno demo en la nube:** El backend desplegado en el plan gratuito de Render ejecuta el perfil `prod` con base de datos **H2 en memoria** (`DataInitializer` precarga usuarios y registros de prueba en cada arranque). Si el contenedor entra en reposo por inactividad (~15 min), la primera petición puede demorar unos segundos en reactivarlo (*cold start*).
 
 ---
 
@@ -240,9 +240,6 @@ taller_mecanico/
 │   ├── Informe taller_mecanico - APF3.docx                      # Informe formal Avance 3 (Angular + Integración)
 │   ├── GrupoX_ResumenEjecutivo_Rev3.pdf                         # Resumen Ejecutivo oficial (Revisión 3)
 │   ├── Sustentacion_APF3_Taller_Mecanico_UTP.pptx               # Presentación final institucional (UTP)
-│   ├── Guia_Evidencia_End_to_End_Sustentacion.docx              # Guion de evidencia End-to-End en 3 capas
-│   ├── GUIA_DESPLIEGUE.md                                       # Guía paso a paso de despliegue Cloud (Render + Netlify)
-│   ├── Guia_Defensa_Final_Rubrica_Semana18.docx                 # Guía de defensa técnica — Rúbrica Semana 18
 │   └── Checklist Proyecto Integrador - Desarrollo Web Integrado.pdf
 │
 ├── postman/                                                     # Colección y entorno oficial para pruebas de la API REST
